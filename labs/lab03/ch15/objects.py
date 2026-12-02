@@ -1,5 +1,5 @@
 # Lab 3 - objects.py
-# Rg, DEV 128
+# Rg, DEV 128 18807
 # submission
  
 from dataclasses import dataclass
@@ -20,15 +20,26 @@ class Product:
         return self.name
 
 @dataclass
-class Book(Product):
+class Media(Product):
+    format:str = ""
+
+@dataclass
+class Book(Media):
     author:str = ""
 
     def getDescription(self):
         return f"{Product.getDescription(self)} by {self.author}"
 
 @dataclass        
-class Movie(Product):
+class Movie(Media):
     year:int = 0
 
     def getDescription(self):
         return f"{Product.getDescription(self)} ({self.year})"
+
+@dataclass
+class Album(Media):
+    artist:str = ""
+
+    def getDescription(self):
+        return f"{Product.getDescription(self)} by {self.artist}"

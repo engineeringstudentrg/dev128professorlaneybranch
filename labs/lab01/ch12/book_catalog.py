@@ -24,12 +24,10 @@ def add_edit_book(book_catalog, mode):
         if (response != "y"):
             return
 
-    # Get remaining book data and create a dictionary for the data
     author = input("Author name: ")
     pubyear = input("Publication year: ")
     book = {title: {"author": author, "pubyear": pubyear}}
 
-    # Add the book data to the catalog using the update operator
     book_catalog |= book
 
 def delete_book(book_catalog):
@@ -40,10 +38,18 @@ def delete_book(book_catalog):
     else:
         print(f"{title} doesn't exist in the catalog.")
 
+def list_books(book_catalog):
+    for title, book in book_catalog.items():
+        print()
+        print(f"Title:    {title}")
+        print(f"Author:   {book['author']}")
+        print(f"Pub year: {book['pubyear']}")
+
 def display_menu():
     print("The Book Catalog program")
     print()
     print("COMMAND MENU")
+    print("list - List all books")
     print("show - Show book info")
     print("add -  Add book")
     print("edit - Edit book")
@@ -66,7 +72,9 @@ def main():
     while True:
         print()
         command = input("Command: ").lower()
-        if command == "show":
+        if command == "list":
+            list_books(book_catalog)
+        elif command == "show":
             show_book(book_catalog)
         elif command == "add":
             add_edit_book(book_catalog, mode="add")
